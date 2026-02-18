@@ -1,0 +1,4 @@
+# sqlew auto-generated files
+queue/
+tmp/
+*.db*

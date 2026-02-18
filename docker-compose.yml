@@ -1,0 +1,42 @@
+services:
+  sqlew:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_SQLEW: "true"
+    ports:
+      - "20022:22"
+    volumes:
+      - ./efficacy-test-sqlew:/workspace
+      - ./session-log-sqlew:/home/claude/.claude/projects
+      - ${USERPROFILE}/.claude/.credentials.json:/home/claude/.claude/.credentials.json:ro
+    working_dir: /workspace
+
+  vanilla:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_SQLEW: "false"
+    ports:
+      - "30022:22"
+    volumes:
+      - ./efficacy-test-vanilla:/workspace
+      - ./session-log-vanilla:/home/claude/.claude/projects
+      - ${USERPROFILE}/.claude/.credentials.json:/home/claude/.claude/.credentials.json:ro
+    working_dir: /workspace
+
+  vanilla-to-sqlew:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_SQLEW: "true"
+    ports:
+      - "40022:22"
+    volumes:
+      - ./efficacy-test-vanilla-to-sqlew:/workspace
+      - ./session-log-vanilla-to-sqlew:/home/claude/.claude/projects
+      - ${USERPROFILE}/.claude/.credentials.json:/home/claude/.claude/.credentials.json:ro
+    working_dir: /workspace
